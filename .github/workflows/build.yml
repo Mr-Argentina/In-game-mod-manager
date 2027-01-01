@@ -1,0 +1,30 @@
+name: Build In-Game Mod Manager (.bbpaml)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  pack-mod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package .bbpaml File
+        run: |
+          mkdir -p package
+          cp mod.json package/
+          cp main.lua package/
+          if [ -f "icon.png" ]; then
+            cp icon.png package/
+          fi
+          cd package
+          zip -r ../in_game_mod_manager.bbpaml .
+
+      - name: Upload .bbpaml Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: in-game-mod-manager-bbpaml
+          path: in_game_mod_manager.bbpaml
