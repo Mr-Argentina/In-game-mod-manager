@@ -1,0 +1,10 @@
+{
+  "id": "in_game_mod_manager",
+  "name": "In-Game Mod Manager",
+  "author": "Mr-Argentina",
+  "version": "1.0.0",
+  "description": "Manage, enable, and disable your installed .bbpaml mods directly inside Baldi's Basics Plus.",
+  "entry": "main.lua",
+  "native_lib": "",
+  "assets_dir": "assets"
+}
