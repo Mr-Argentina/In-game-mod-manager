@@ -3,12 +3,10 @@
 local isManagerOpen = false
 
 function onInit()
-    bbp.log("In-Game Mod Manager loaded!")
+    bbp.log("In-Game Mod Manager initialized!")
 
-    ui.addFloatingButton("MODS", function()
-        isManagerOpen = not isManagerOpen
-        ui.setWindowVisible("mod_manager_win", isManagerOpen)
-    end)
+    -- Inject native "MODS" button into Main Menu (cloning Options/About) and Pause Menu
+    ui.injectUnityButton("Options", "MODS", "mod_manager_win")
 
     ui.createWindow("mod_manager_win", "Installed Mods (.bbpaml)", false)
     ui.addModList("mod_manager_win")
